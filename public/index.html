@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Basket Pace Sniper V13</title>
+<style>
+body{background:#050816;color:#fff;font-family:Arial;padding:20px}
+.card{background:#121933;border:1px solid #334;padding:18px;border-radius:18px;margin:12px 0}
+.good{border-color:#00ff9d}
+h1{color:#00ff9d}
+.metric{display:inline-block;margin-right:18px}
+</style>
+</head>
+<body>
+<h1>E-Basket Pace Sniper V13</h1>
+<p>Filtro seletivo: mostra apenas jogos com edge real.</p>
+<div id="list">Carregando...</div>
+
+<script>
+async function load(){
+ const r = await fetch('/api/superbet');
+ const data = await r.json();
+ const list = document.getElementById('list');
+
+ if(!data.games.length){
+   list.innerHTML = '<div class="card">Nenhum jogo forte encontrado.</div>';
+   return;
+ }
+
+ list.innerHTML = data.games.map(g=>`
+  <div class="card good">
+   <h2>${g.home} x ${g.away}</h2>
+   <div class="metric">Odd: <b>${g.odd}</b></div>
+   <div class="metric">Linha: <b>${g.line}</b></div>
+   <div class="metric">Projeção: <b>${g.projection}</b></div>
+   <div class="metric">Edge: <b>+${g.edge}</b></div>
+   <div class="metric">Pace: <b>${g.pace}</b></div>
+  </div>
+ `).join('');
+}
+load();
+setInterval(load,4000);
+</script>
+</body>
+</html>
